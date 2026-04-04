@@ -1,0 +1,587 @@
+﻿========================================
+ESTRUTURA DO PROJETO
+========================================
+
+Local: D:\laragon\www\lu-financas
+Gerado: 2025-11-12 14:17:41
+
+[DIR] = Pasta
+[FILE] = Arquivo
+
+========================================
+
+|-- [DIR] App
+|   |-- [DIR] Auth
+|   |   L-- [FILE] Auth.php
+|   |-- [DIR] Classes
+|   |   |-- [FILE] Flash.php
+|   |   |-- [FILE] Image.php
+|   |   |-- [FILE] UploadOld.php
+|   |   L-- [FILE] Validate.php
+|   |-- [DIR] Config
+|   |   |-- [FILE] ErrorHandling.php
+|   |   |-- [FILE] Middleware.php
+|   |   |-- [FILE] RegisterContainer.php
+|   |   L-- [FILE] Routes.php
+|   |-- [DIR] Controllers
+|   |   |-- [FILE] Admin.php
+|   |   |-- [FILE] BaseController.php
+|   |   |-- [FILE] Error.php
+|   |   |-- [FILE] FinancasController.php
+|   |   |-- [FILE] Login.php
+|   |   L-- [FILE] RegisterController.php
+|   |-- [DIR] Database
+|   |   L-- [FILE] Connection.php
+|   |-- [DIR] Helpers
+|   |   |-- [FILE] Auth.php
+|   |   |-- [FILE] Config.php
+|   |   |-- [FILE] Flash.php
+|   |   |-- [FILE] Helpers.php
+|   |   L-- [FILE] Render.php
+|   |-- [DIR] Middlewares
+|   |   |-- [FILE] AuthMiddleware.php
+|   |   L-- [FILE] ErrorHandlerMiddleware.php
+|   |-- [DIR] Routes
+|   |   L-- [FILE] Web.php
+|   |-- [DIR] Services
+|   |   L-- [FILE] AuthenticationService.php
+|   |-- [DIR] Traits
+|   |   |-- [FILE] Connection.php
+|   |   |-- [FILE] Create.php
+|   |   |-- [FILE] Delete.php
+|   |   |-- [FILE] Read.php
+|   |   L-- [FILE] Update.php
+|   |-- [DIR] Validation
+|   |   |-- [FILE] Cryptor.php
+|   |   L-- [FILE] Validator.php
+|   L-- [DIR] Views
+|       |-- [DIR] financas
+|       |   |-- [FILE] formulario.php
+|       |   L-- [FILE] index.php
+|       |-- [DIR] layout
+|       |   |-- [FILE] base.php
+|       |   |-- [FILE] footer.php
+|       |   L-- [FILE] navigation.php
+|       |-- [DIR] user
+|       |   |-- [FILE] formulario.php
+|       |   L-- [FILE] index.php
+|       |-- [FILE] 404.php
+|       |-- [FILE] admin.php
+|       |-- [FILE] error.php
+|       |-- [FILE] login.php
+|       L-- [FILE] register.php
+|-- [DIR] public
+|   |-- [DIR] assets
+|   |   L-- [DIR] site
+|   |       L-- [FILE] styles.css
+|   |-- [DIR] css
+|   |   |-- [DIR] Global
+|   |   |   |-- [FILE] footer.css
+|   |   |   |-- [FILE] global.css
+|   |   |   L-- [FILE] header.css
+|   |   |-- [DIR] Home
+|   |   |   |-- [FILE] banner.css
+|   |   |   |-- [FILE] cards.css
+|   |   |   L-- [FILE] missao.css
+|   |   |-- [DIR] Utilitarios
+|   |   |   |-- [FILE] componentes.css
+|   |   |   L-- [FILE] tipografia.css
+|   |   |-- [FILE] m_style.css
+|   |   L-- [FILE] style.css
+|   |-- [DIR] fonts
+|   |-- [DIR] img
+|   |   |-- [DIR] ambulatorio
+|   |   |-- [DIR] logosParceiros
+|   |   |-- [DIR] palestras
+|   |   L-- [DIR] pessoas
+|   |-- [DIR] inscritos
+|   |   |-- [DIR] includes
+|   |   |   L-- [FILE] conn.php
+|   |   |-- [FILE] geraPlanilha.php
+|   |   |-- [FILE] index.php
+|   |   L-- [FILE] sessao.php
+|   |-- [DIR] js
+|   |   |-- [FILE] dropdown-menu.js
+|   |   |-- [FILE] outsideClick.js
+|   |   L-- [FILE] script.js
+|   |-- [DIR] libs
+|   |   L-- [DIR] ckeditor
+|   |       |-- [DIR] .circleci
+|   |       |   L-- [FILE] config.yml
+|   |       |-- [DIR] adapters
+|   |       |   L-- [FILE] jquery.js
+|   |       |-- [DIR] lang
+|   |       |   |-- [FILE] af.js
+|   |       |   |-- [FILE] ar.js
+|   |       |   |-- [FILE] az.js
+|   |       |   |-- [FILE] bg.js
+|   |       |   |-- [FILE] bn.js
+|   |       |   |-- [FILE] bs.js
+|   |       |   |-- [FILE] ca.js
+|   |       |   |-- [FILE] cs.js
+|   |       |   |-- [FILE] cy.js
+|   |       |   |-- [FILE] da.js
+|   |       |   |-- [FILE] de.js
+|   |       |   |-- [FILE] de-ch.js
+|   |       |   |-- [FILE] el.js
+|   |       |   |-- [FILE] en.js
+|   |       |   |-- [FILE] en-au.js
+|   |       |   |-- [FILE] en-ca.js
+|   |       |   |-- [FILE] en-gb.js
+|   |       |   |-- [FILE] eo.js
+|   |       |   |-- [FILE] es.js
+|   |       |   |-- [FILE] es-mx.js
+|   |       |   |-- [FILE] et.js
+|   |       |   |-- [FILE] eu.js
+|   |       |   |-- [FILE] fa.js
+|   |       |   |-- [FILE] fi.js
+|   |       |   |-- [FILE] fo.js
+|   |       |   |-- [FILE] fr.js
+|   |       |   |-- [FILE] fr-ca.js
+|   |       |   |-- [FILE] gl.js
+|   |       |   |-- [FILE] gu.js
+|   |       |   |-- [FILE] he.js
+|   |       |   |-- [FILE] hi.js
+|   |       |   |-- [FILE] hr.js
+|   |       |   |-- [FILE] hu.js
+|   |       |   |-- [FILE] id.js
+|   |       |   |-- [FILE] is.js
+|   |       |   |-- [FILE] it.js
+|   |       |   |-- [FILE] ja.js
+|   |       |   |-- [FILE] ka.js
+|   |       |   |-- [FILE] km.js
+|   |       |   |-- [FILE] ko.js
+|   |       |   |-- [FILE] ku.js
+|   |       |   |-- [FILE] lt.js
+|   |       |   |-- [FILE] lv.js
+|   |       |   |-- [FILE] mk.js
+|   |       |   |-- [FILE] mn.js
+|   |       |   |-- [FILE] ms.js
+|   |       |   |-- [FILE] nb.js
+|   |       |   |-- [FILE] nl.js
+|   |       |   |-- [FILE] no.js
+|   |       |   |-- [FILE] oc.js
+|   |       |   |-- [FILE] pl.js
+|   |       |   |-- [FILE] pt.js
+|   |       |   |-- [FILE] pt-br.js
+|   |       |   |-- [FILE] ro.js
+|   |       |   |-- [FILE] ru.js
+|   |       |   |-- [FILE] si.js
+|   |       |   |-- [FILE] sk.js
+|   |       |   |-- [FILE] sl.js
+|   |       |   |-- [FILE] sq.js
+|   |       |   |-- [FILE] sr.js
+|   |       |   |-- [FILE] sr-latn.js
+|   |       |   |-- [FILE] sv.js
+|   |       |   |-- [FILE] th.js
+|   |       |   |-- [FILE] tr.js
+|   |       |   |-- [FILE] tt.js
+|   |       |   |-- [FILE] ug.js
+|   |       |   |-- [FILE] uk.js
+|   |       |   |-- [FILE] vi.js
+|   |       |   |-- [FILE] zh.js
+|   |       |   L-- [FILE] zh-cn.js
+|   |       |-- [DIR] plugins
+|   |       |   |-- [DIR] a11yhelp
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       |-- [DIR] lang
+|   |       |   |       |   |-- [FILE] _translationstatus.txt
+|   |       |   |       |   |-- [FILE] af.js
+|   |       |   |       |   |-- [FILE] ar.js
+|   |       |   |       |   |-- [FILE] az.js
+|   |       |   |       |   |-- [FILE] bg.js
+|   |       |   |       |   |-- [FILE] ca.js
+|   |       |   |       |   |-- [FILE] cs.js
+|   |       |   |       |   |-- [FILE] cy.js
+|   |       |   |       |   |-- [FILE] da.js
+|   |       |   |       |   |-- [FILE] de.js
+|   |       |   |       |   |-- [FILE] de-ch.js
+|   |       |   |       |   |-- [FILE] el.js
+|   |       |   |       |   |-- [FILE] en.js
+|   |       |   |       |   |-- [FILE] en-au.js
+|   |       |   |       |   |-- [FILE] en-gb.js
+|   |       |   |       |   |-- [FILE] eo.js
+|   |       |   |       |   |-- [FILE] es.js
+|   |       |   |       |   |-- [FILE] es-mx.js
+|   |       |   |       |   |-- [FILE] et.js
+|   |       |   |       |   |-- [FILE] eu.js
+|   |       |   |       |   |-- [FILE] fa.js
+|   |       |   |       |   |-- [FILE] fi.js
+|   |       |   |       |   |-- [FILE] fo.js
+|   |       |   |       |   |-- [FILE] fr.js
+|   |       |   |       |   |-- [FILE] fr-ca.js
+|   |       |   |       |   |-- [FILE] gl.js
+|   |       |   |       |   |-- [FILE] gu.js
+|   |       |   |       |   |-- [FILE] he.js
+|   |       |   |       |   |-- [FILE] hi.js
+|   |       |   |       |   |-- [FILE] hr.js
+|   |       |   |       |   |-- [FILE] hu.js
+|   |       |   |       |   |-- [FILE] id.js
+|   |       |   |       |   |-- [FILE] it.js
+|   |       |   |       |   |-- [FILE] ja.js
+|   |       |   |       |   |-- [FILE] km.js
+|   |       |   |       |   |-- [FILE] ko.js
+|   |       |   |       |   |-- [FILE] ku.js
+|   |       |   |       |   |-- [FILE] lt.js
+|   |       |   |       |   |-- [FILE] lv.js
+|   |       |   |       |   |-- [FILE] mk.js
+|   |       |   |       |   |-- [FILE] mn.js
+|   |       |   |       |   |-- [FILE] nb.js
+|   |       |   |       |   |-- [FILE] nl.js
+|   |       |   |       |   |-- [FILE] no.js
+|   |       |   |       |   |-- [FILE] oc.js
+|   |       |   |       |   |-- [FILE] pl.js
+|   |       |   |       |   |-- [FILE] pt.js
+|   |       |   |       |   |-- [FILE] pt-br.js
+|   |       |   |       |   |-- [FILE] ro.js
+|   |       |   |       |   |-- [FILE] ru.js
+|   |       |   |       |   |-- [FILE] si.js
+|   |       |   |       |   |-- [FILE] sk.js
+|   |       |   |       |   |-- [FILE] sl.js
+|   |       |   |       |   |-- [FILE] sq.js
+|   |       |   |       |   |-- [FILE] sr.js
+|   |       |   |       |   |-- [FILE] sr-latn.js
+|   |       |   |       |   |-- [FILE] sv.js
+|   |       |   |       |   |-- [FILE] th.js
+|   |       |   |       |   |-- [FILE] tr.js
+|   |       |   |       |   |-- [FILE] tt.js
+|   |       |   |       |   |-- [FILE] ug.js
+|   |       |   |       |   |-- [FILE] uk.js
+|   |       |   |       |   |-- [FILE] vi.js
+|   |       |   |       |   |-- [FILE] zh.js
+|   |       |   |       |   L-- [FILE] zh-cn.js
+|   |       |   |       L-- [FILE] a11yhelp.js
+|   |       |   |-- [DIR] about
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       |-- [DIR] hidpi
+|   |       |   |       L-- [FILE] about.js
+|   |       |   |-- [DIR] autogrow
+|   |       |   |   |-- [DIR] samples
+|   |       |   |   |   L-- [FILE] autogrow.html
+|   |       |   |   L-- [FILE] plugin.js
+|   |       |   |-- [DIR] clipboard
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] paste.js
+|   |       |   |-- [DIR] colordialog
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       |-- [FILE] colordialog.css
+|   |       |   |       L-- [FILE] colordialog.js
+|   |       |   |-- [DIR] copyformatting
+|   |       |   |   |-- [DIR] cursors
+|   |       |   |   L-- [DIR] styles
+|   |       |   |       L-- [FILE] copyformatting.css
+|   |       |   |-- [DIR] dialog
+|   |       |   |   |-- [DIR] styles
+|   |       |   |   |   L-- [FILE] dialog.css
+|   |       |   |   L-- [FILE] dialogDefinition.js
+|   |       |   |-- [DIR] div
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] div.js
+|   |       |   |-- [DIR] exportpdf
+|   |       |   |   |-- [DIR] tests
+|   |       |   |   |   |-- [DIR] _helpers
+|   |       |   |   |   |   L-- [FILE] tools.js
+|   |       |   |   |   |-- [DIR] manual
+|   |       |   |   |   |   |-- [DIR] integrations
+|   |       |   |   |   |   |   |-- [FILE] easyimage.html
+|   |       |   |   |   |   |   L-- [FILE] easyimage.md
+|   |       |   |   |   |   |-- [FILE] configfilename.html
+|   |       |   |   |   |   |-- [FILE] configfilename.md
+|   |       |   |   |   |   |-- [FILE] emptyeditor.html
+|   |       |   |   |   |   |-- [FILE] emptyeditor.md
+|   |       |   |   |   |   |-- [FILE] integration.html
+|   |       |   |   |   |   |-- [FILE] integration.md
+|   |       |   |   |   |   |-- [FILE] notifications.html
+|   |       |   |   |   |   |-- [FILE] notifications.md
+|   |       |   |   |   |   |-- [FILE] notificationsasync.html
+|   |       |   |   |   |   |-- [FILE] notificationsasync.md
+|   |       |   |   |   |   |-- [FILE] paperformat.html
+|   |       |   |   |   |   |-- [FILE] paperformat.md
+|   |       |   |   |   |   |-- [FILE] readonly.html
+|   |       |   |   |   |   |-- [FILE] readonly.md
+|   |       |   |   |   |   |-- [FILE] stylesheets.html
+|   |       |   |   |   |   |-- [FILE] stylesheets.md
+|   |       |   |   |   |   |-- [FILE] tokenfetching.html
+|   |       |   |   |   |   |-- [FILE] tokenfetching.md
+|   |       |   |   |   |   |-- [FILE] tokentwoeditorscorrect.html
+|   |       |   |   |   |   |-- [FILE] tokentwoeditorscorrect.md
+|   |       |   |   |   |   |-- [FILE] tokentwoeditorswrong.html
+|   |       |   |   |   |   |-- [FILE] tokentwoeditorswrong.md
+|   |       |   |   |   |   |-- [FILE] tokenwithouturl.html
+|   |       |   |   |   |   |-- [FILE] tokenwithouturl.md
+|   |       |   |   |   |   |-- [FILE] wrongendpoint.html
+|   |       |   |   |   |   L-- [FILE] wrongendpoint.md
+|   |       |   |   |   |-- [FILE] authentication.js
+|   |       |   |   |   |-- [FILE] exportpdf.js
+|   |       |   |   |   |-- [FILE] notification.js
+|   |       |   |   |   |-- [FILE] resourcespaths.js
+|   |       |   |   |   |-- [FILE] statistics.js
+|   |       |   |   |   L-- [FILE] stylesheets.js
+|   |       |   |   |-- [FILE] CHANGELOG.md
+|   |       |   |   |-- [FILE] LICENSE.md
+|   |       |   |   |-- [FILE] plugindefinition.js
+|   |       |   |   L-- [FILE] README.md
+|   |       |   |-- [DIR] find
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] find.js
+|   |       |   |-- [DIR] forms
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   |-- [FILE] button.js
+|   |       |   |   |   |-- [FILE] checkbox.js
+|   |       |   |   |   |-- [FILE] form.js
+|   |       |   |   |   |-- [FILE] hiddenfield.js
+|   |       |   |   |   |-- [FILE] radio.js
+|   |       |   |   |   |-- [FILE] select.js
+|   |       |   |   |   |-- [FILE] textarea.js
+|   |       |   |   |   L-- [FILE] textfield.js
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] iframe
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   L-- [FILE] iframe.js
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] image
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   L-- [FILE] image.js
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] link
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   |-- [FILE] anchor.js
+|   |       |   |   |   L-- [FILE] link.js
+|   |       |   |   L-- [DIR] images
+|   |       |   |       L-- [DIR] hidpi
+|   |       |   |-- [DIR] liststyle
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] liststyle.js
+|   |       |   |-- [DIR] magicline
+|   |       |   |   L-- [DIR] images
+|   |       |   |       L-- [DIR] hidpi
+|   |       |   |-- [DIR] pagebreak
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] pastefromgdocs
+|   |       |   |   L-- [DIR] filter
+|   |       |   |       L-- [FILE] default.js
+|   |       |   |-- [DIR] pastefromlibreoffice
+|   |       |   |   L-- [DIR] filter
+|   |       |   |       L-- [FILE] default.js
+|   |       |   |-- [DIR] pastefromword
+|   |       |   |   L-- [DIR] filter
+|   |       |   |       L-- [FILE] default.js
+|   |       |   |-- [DIR] pastetools
+|   |       |   |   L-- [DIR] filter
+|   |       |   |       |-- [FILE] common.js
+|   |       |   |       L-- [FILE] image.js
+|   |       |   |-- [DIR] preview
+|   |       |   |   |-- [DIR] images
+|   |       |   |   |-- [DIR] styles
+|   |       |   |   |   L-- [FILE] screen.css
+|   |       |   |   L-- [FILE] preview.html
+|   |       |   |-- [DIR] scayt
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   |-- [FILE] dialog.css
+|   |       |   |   |   |-- [FILE] options.js
+|   |       |   |   |   L-- [FILE] toolbar.css
+|   |       |   |   |-- [DIR] skins
+|   |       |   |   |   L-- [DIR] moono-lisa
+|   |       |   |   |       L-- [FILE] scayt.css
+|   |       |   |   |-- [FILE] CHANGELOG.md
+|   |       |   |   |-- [FILE] LICENSE.md
+|   |       |   |   L-- [FILE] README.md
+|   |       |   |-- [DIR] showblocks
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] smiley
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   L-- [FILE] smiley.js
+|   |       |   |   L-- [DIR] images
+|   |       |   |-- [DIR] specialchar
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       |-- [DIR] lang
+|   |       |   |       |   |-- [FILE] _translationstatus.txt
+|   |       |   |       |   |-- [FILE] af.js
+|   |       |   |       |   |-- [FILE] ar.js
+|   |       |   |       |   |-- [FILE] az.js
+|   |       |   |       |   |-- [FILE] bg.js
+|   |       |   |       |   |-- [FILE] ca.js
+|   |       |   |       |   |-- [FILE] cs.js
+|   |       |   |       |   |-- [FILE] cy.js
+|   |       |   |       |   |-- [FILE] da.js
+|   |       |   |       |   |-- [FILE] de.js
+|   |       |   |       |   |-- [FILE] de-ch.js
+|   |       |   |       |   |-- [FILE] el.js
+|   |       |   |       |   |-- [FILE] en.js
+|   |       |   |       |   |-- [FILE] en-au.js
+|   |       |   |       |   |-- [FILE] en-ca.js
+|   |       |   |       |   |-- [FILE] en-gb.js
+|   |       |   |       |   |-- [FILE] eo.js
+|   |       |   |       |   |-- [FILE] es.js
+|   |       |   |       |   |-- [FILE] es-mx.js
+|   |       |   |       |   |-- [FILE] et.js
+|   |       |   |       |   |-- [FILE] eu.js
+|   |       |   |       |   |-- [FILE] fa.js
+|   |       |   |       |   |-- [FILE] fi.js
+|   |       |   |       |   |-- [FILE] fr.js
+|   |       |   |       |   |-- [FILE] fr-ca.js
+|   |       |   |       |   |-- [FILE] gl.js
+|   |       |   |       |   |-- [FILE] he.js
+|   |       |   |       |   |-- [FILE] hr.js
+|   |       |   |       |   |-- [FILE] hu.js
+|   |       |   |       |   |-- [FILE] id.js
+|   |       |   |       |   |-- [FILE] it.js
+|   |       |   |       |   |-- [FILE] ja.js
+|   |       |   |       |   |-- [FILE] km.js
+|   |       |   |       |   |-- [FILE] ko.js
+|   |       |   |       |   |-- [FILE] ku.js
+|   |       |   |       |   |-- [FILE] lt.js
+|   |       |   |       |   |-- [FILE] lv.js
+|   |       |   |       |   |-- [FILE] nb.js
+|   |       |   |       |   |-- [FILE] nl.js
+|   |       |   |       |   |-- [FILE] no.js
+|   |       |   |       |   |-- [FILE] oc.js
+|   |       |   |       |   |-- [FILE] pl.js
+|   |       |   |       |   |-- [FILE] pt.js
+|   |       |   |       |   |-- [FILE] pt-br.js
+|   |       |   |       |   |-- [FILE] ro.js
+|   |       |   |       |   |-- [FILE] ru.js
+|   |       |   |       |   |-- [FILE] si.js
+|   |       |   |       |   |-- [FILE] sk.js
+|   |       |   |       |   |-- [FILE] sl.js
+|   |       |   |       |   |-- [FILE] sq.js
+|   |       |   |       |   |-- [FILE] sr.js
+|   |       |   |       |   |-- [FILE] sr-latn.js
+|   |       |   |       |   |-- [FILE] sv.js
+|   |       |   |       |   |-- [FILE] th.js
+|   |       |   |       |   |-- [FILE] tr.js
+|   |       |   |       |   |-- [FILE] tt.js
+|   |       |   |       |   |-- [FILE] ug.js
+|   |       |   |       |   |-- [FILE] uk.js
+|   |       |   |       |   |-- [FILE] vi.js
+|   |       |   |       |   |-- [FILE] zh.js
+|   |       |   |       |   L-- [FILE] zh-cn.js
+|   |       |   |       L-- [FILE] specialchar.js
+|   |       |   |-- [DIR] table
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] table.js
+|   |       |   |-- [DIR] tableselection
+|   |       |   |   L-- [DIR] styles
+|   |       |   |       L-- [FILE] tableselection.css
+|   |       |   |-- [DIR] tabletools
+|   |       |   |   L-- [DIR] dialogs
+|   |       |   |       L-- [FILE] tableCell.js
+|   |       |   |-- [DIR] templates
+|   |       |   |   |-- [DIR] dialogs
+|   |       |   |   |   |-- [FILE] templates.css
+|   |       |   |   |   L-- [FILE] templates.js
+|   |       |   |   |-- [DIR] templates
+|   |       |   |   |   |-- [DIR] images
+|   |       |   |   |   L-- [FILE] default.js
+|   |       |   |   L-- [FILE] templatedefinition.js
+|   |       |   L-- [DIR] widget
+|   |       |       L-- [DIR] images
+|   |       |-- [DIR] samples
+|   |       |   |-- [DIR] css
+|   |       |   |   L-- [FILE] samples.css
+|   |       |   |-- [DIR] img
+|   |       |   |-- [DIR] js
+|   |       |   |   |-- [FILE] sample.js
+|   |       |   |   L-- [FILE] sf.js
+|   |       |   |-- [DIR] old
+|   |       |   |   |-- [DIR] assets
+|   |       |   |   |   |-- [DIR] inlineall
+|   |       |   |   |   |-- [DIR] outputxhtml
+|   |       |   |   |   |   L-- [FILE] outputxhtml.css
+|   |       |   |   |   |-- [DIR] uilanguages
+|   |       |   |   |   |   L-- [FILE] languages.js
+|   |       |   |   |   L-- [FILE] posteddata.php
+|   |       |   |   |-- [DIR] dialog
+|   |       |   |   |   |-- [DIR] assets
+|   |       |   |   |   |   L-- [FILE] my_dialog.js
+|   |       |   |   |   L-- [FILE] dialog.html
+|   |       |   |   |-- [DIR] enterkey
+|   |       |   |   |   L-- [FILE] enterkey.html
+|   |       |   |   |-- [DIR] htmlwriter
+|   |       |   |   |   L-- [FILE] outputhtml.html
+|   |       |   |   |-- [DIR] magicline
+|   |       |   |   |   L-- [FILE] magicline.html
+|   |       |   |   |-- [DIR] toolbar
+|   |       |   |   |   L-- [FILE] toolbar.html
+|   |       |   |   |-- [DIR] wysiwygarea
+|   |       |   |   |   L-- [FILE] fullpage.html
+|   |       |   |   |-- [FILE] ajax.html
+|   |       |   |   |-- [FILE] api.html
+|   |       |   |   |-- [FILE] appendto.html
+|   |       |   |   |-- [FILE] datafiltering.html
+|   |       |   |   |-- [FILE] divreplace.html
+|   |       |   |   |-- [FILE] index.html
+|   |       |   |   |-- [FILE] inlineall.html
+|   |       |   |   |-- [FILE] inlinebycode.html
+|   |       |   |   |-- [FILE] inlinetextarea.html
+|   |       |   |   |-- [FILE] jquery.html
+|   |       |   |   |-- [FILE] readonly.html
+|   |       |   |   |-- [FILE] replacebyclass.html
+|   |       |   |   |-- [FILE] replacebycode.html
+|   |       |   |   |-- [FILE] sample.css
+|   |       |   |   |-- [FILE] sample.js
+|   |       |   |   |-- [FILE] sample_posteddata.php
+|   |       |   |   |-- [FILE] tabindex.html
+|   |       |   |   |-- [FILE] uicolor.html
+|   |       |   |   |-- [FILE] uilanguages.html
+|   |       |   |   L-- [FILE] xhtmlstyle.html
+|   |       |   |-- [DIR] toolbarconfigurator
+|   |       |   |   |-- [DIR] css
+|   |       |   |   |   L-- [FILE] fontello.css
+|   |       |   |   |-- [DIR] font
+|   |       |   |   |   |-- [FILE] config.json
+|   |       |   |   |   |-- [FILE] fontello.eot
+|   |       |   |   |   |-- [FILE] fontello.ttf
+|   |       |   |   |   |-- [FILE] fontello.woff
+|   |       |   |   |   L-- [FILE] LICENSE.txt
+|   |       |   |   |-- [DIR] js
+|   |       |   |   |   |-- [FILE] abstracttoolbarmodifier.js
+|   |       |   |   |   |-- [FILE] fulltoolbareditor.js
+|   |       |   |   |   |-- [FILE] toolbarmodifier.js
+|   |       |   |   |   L-- [FILE] toolbartextmodifier.js
+|   |       |   |   |-- [DIR] lib
+|   |       |   |   |   L-- [DIR] codemirror
+|   |       |   |   |       |-- [FILE] codemirror.css
+|   |       |   |   |       |-- [FILE] codemirror.js
+|   |       |   |   |       |-- [FILE] javascript.js
+|   |       |   |   |       |-- [FILE] LICENSE
+|   |       |   |   |       |-- [FILE] neo.css
+|   |       |   |   |       |-- [FILE] show-hint.css
+|   |       |   |   |       L-- [FILE] show-hint.js
+|   |       |   |   L-- [FILE] index.html
+|   |       |   L-- [FILE] index.html
+|   |       |-- [DIR] skins
+|   |       |   L-- [DIR] moono-lisa
+|   |       |       |-- [DIR] images
+|   |       |       |   L-- [DIR] hidpi
+|   |       |       |-- [FILE] dialog.css
+|   |       |       |-- [FILE] dialog_ie.css
+|   |       |       |-- [FILE] dialog_ie8.css
+|   |       |       |-- [FILE] dialog_iequirks.css
+|   |       |       |-- [FILE] editor.css
+|   |       |       |-- [FILE] editor_gecko.css
+|   |       |       |-- [FILE] editor_ie.css
+|   |       |       |-- [FILE] editor_ie8.css
+|   |       |       |-- [FILE] editor_iequirks.css
+|   |       |       L-- [FILE] readme.md
+|   |       |-- [FILE] build-config.js
+|   |       |-- [FILE] CHANGES.md
+|   |       |-- [FILE] ckeditor.js
+|   |       |-- [FILE] config.js
+|   |       |-- [FILE] contents.css
+|   |       |-- [FILE] LICENSE.md
+|   |       |-- [FILE] README.md
+|   |       |-- [FILE] SECURITY.md
+|   |       L-- [FILE] styles.js
+|   |-- [DIR] uploads
+|   |-- [FILE] index.php
+|   |-- [FILE] robots.txt
+|   |-- [FILE] ror.xml
+|   |-- [FILE] sitemap.html
+|   |-- [FILE] sitemap.xml
+|   L-- [FILE] urllist.txt
+|-- [FILE] composer.json
+|-- [FILE] estrutura_projeto.tree.txt
+|-- [FILE] gerar_estrutura.ps1
+|-- [FILE] index.php
+L-- [FILE] lu-financas.code-workspace

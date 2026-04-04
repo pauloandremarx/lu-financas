@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(\.env|composer\.(json|lock)|phpunit\.xml|\.git|\.gitignore|README|CHANGELOG|package(-lock)?\.json|yarn\.lock)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^bootstrap(?:/|$) - [F,L,NC]
+    RewriteRule ^storage(?:/|$) - [F,L,NC]
+    RewriteRule ^vendor(?:/|$) - [F,L,NC]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
